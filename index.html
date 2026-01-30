@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibecoding | Code with soul</title>
+  <!-- Tailwind CDN (with forms + container queries) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0..200" rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3713ec',
+            'background-light': '#f6f6f8',
+            'background-dark': '#131022'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#100d1b] dark:text-white transition-colors duration-300">
+  <style>
+    /* Design-specific tweaks to match the provided mockup */
+    :root { --primary: #3713ec; }
+    body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .hero-title { font-size: clamp(40px, 7.5vw, 96px); line-height: 0.95; letter-spacing: -0.02em; }
+    .radial-bg { background: radial-gradient(circle at center, rgba(55,19,236,0.06) 0%, rgba(55,19,236,0.02) 30%, rgba(246,246,248,1) 70%); }
+    .try-btn { background: #100d1b; color: white; box-shadow: 0 12px 30px rgba(16,13,27,0.24); }
+    .dock-wrap { position: fixed; left: 50%; transform: translateX(-50%); bottom: 48px; z-index: 60; }
+    .dock { display:flex; gap:0.5rem; align-items:center; padding:10px; background: #fff; border-radius:14px; box-shadow: 0 18px 44px rgba(17,16,23,0.12); border: 1px solid rgba(0,0,0,0.04); }
+    .dock-item { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 18px; border-radius:10px; color: #6b5f9a; font-weight:700; font-size:11px; gap:6px; }
+    .dock-item.active { background: var(--primary); color:white; box-shadow: 0 8px 24px rgba(55,19,236,0.18); }
+    .decor-square { width:140px; height:140px; border-radius:18px; opacity:0.22; object-fit:cover; }
+    @media (min-width:1024px) { .decor-square { width:160px; height:160px; } }
+  </style>
+
+  <div class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden radial-bg">
+    <!-- Header -->
+  <header class="absolute top-0 left-0 w-full flex items-center justify-between px-6 py-6 md:px-16" role="banner">
+      <div class="flex items-center gap-3">
+        <a href="#home" class="flex items-center gap-3" aria-label="Vibecoding home">
+          <div class="w-8 h-8 text-primary">
+            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <h1 class="text-lg font-bold tracking-tight">Vibecoding</h1>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <nav class="hidden md:flex items-center gap-4" aria-label="Primary">
+          <a class="text-sm font-medium hover:underline" href="#features">Features</a>
+          <a class="text-sm font-medium hover:underline" href="#community">Community</a>
+          <a class="text-sm font-medium hover:underline" href="#about">About</a>
+        </nav>
+
+        <button id="theme-toggle" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-white/50 dark:bg-white/6 border border-[#e9e7f3] dark:border-white/10 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+        </button>
+
+        <a href="#" class="ml-2 hidden sm:inline-flex items-center justify-center rounded-xl h-9 px-4 border border-[#e9e7f3] dark:border-white/10 bg-white/50 dark:bg-white/5 text-sm font-medium hover:bg-white dark:hover:bg-white/20">Login</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="home" class="flex flex-col items-center justify-center px-6 max-w-4xl text-center z-10 py-28">
+      <h2 class="hero-title font-extrabold pb-6">Code with soul,<br/>build with vibe.</h2>
+      <div class="mt-6">
+        <a href="#features" class="try-btn inline-flex items-center justify-center rounded-full h-14 px-10 text-lg font-bold">Try Now</a>
+      </div>
+    </main>
+
+    <!-- Background decorative blob -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-primary/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Floating Dock Navigation -->
+    <div class="dock-wrap" aria-hidden="false">
+      <nav class="dock" role="navigation" aria-label="Dock">
+        <a class="dock-item active" href="#home" aria-label="Home">
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </a>
+        <a class="dock-item" href="#features" aria-label="Features">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>Features</span>
+        </a>
+        <a class="dock-item" href="#community" aria-label="Community">
+          <span class="material-symbols-outlined">groups</span>
+          <span>Community</span>
+        </a>
+        <a class="dock-item" href="#about" aria-label="About">
+          <span class="material-symbols-outlined">info</span>
+          <span>About</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Decorative images (kept low priority & lazy) -->
+    <div class="absolute top-16 left-12 hidden lg:block">
+      <img alt="Abstract minimalist grey aesthetic pattern" class="decor-square rotate-12" loading="lazy" src="https://play-lh.googleusercontent.com/4S1nfdKsH_1tJodkHrBHimqlCTE6qx6z22zpMyPaMc_Rlr1EdSFDI1I6UEVMnokG5zI" />
+    </div>
+    <div class="absolute bottom-20 right-12 hidden lg:block">
+      <img alt="Sleek abstract digital wave gradient" class="decor-square -rotate-6" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP5eU8hSUj4Fqo9Vsitc8oS_Lk9azGjjj2MmPDNvEybtkG0NZ_Urgjwf-A6WH_XdqMQbwOfMntpLiGkwAsqcDQS8BTTrbXN1uzzIKL-7TWi7Iq4AmkQCs7DrbGTKdntPUHnc5YIdEEfN28QJEoSGCqY4H-Tn-FnauXvzBzpq2ELRoV3sCvM6DlMReV4lXpDD7evHLxHdzHkJxJFxKGrpFFJaTT4fG7xw5ykIew6whkYibU8BhdaoM6Q2x2qYbEbWNPaHhwMjyqixL2" />
+    </div>
+
+    <!-- Additional decorative images (placeholders) -->
+    <!-- Replace href on the anchors or the data-img-url value with your image/link -->
+    <a href="#" class="absolute decor-random hidden lg:block" data-img-url="PUT_IMAGE_URL_HERE" aria-label="Decorative image 1">
+      <img src="https://via.placeholder.com/140" alt="decorative 1" class="decor-square" loading="lazy" />
+    </a>
+
+    <a href="#" class="absolute decor-random hidden lg:block" data-img-url="PUT_IMAGE_URL_HERE" aria-label="Decorative image 2">
+      <img src="https://via.placeholder.com/120" alt="decorative 2" class="decor-square" loading="lazy" />
+    </a>
+
+    <a href="#" class="absolute decor-random hidden lg:block" data-img-url="PUT_IMAGE_URL_HERE" aria-label="Decorative image 3">
+      <img src="https://via.placeholder.com/100" alt="decorative 3" class="decor-square" loading="lazy" />
+    </a>
+
+    <!-- Content sections -->
+    <section id="features" class="relative z-10 w-full max-w-4xl px-6 py-16">
+      <h3 class="text-2xl font-bold mb-4">Features</h3>
+      <p class="text-slate-600 dark:text-slate-300 mb-8">Curated tools and templates, expressive UI components, and bite-sized tutorials to help you build faster and with feeling.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-4 rounded-lg bg-white/60 dark:bg-white/5 border border-white/10">
+          <h4 class="font-bold">Templates</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Starter kits for modern apps — built to be tweaked and shipped.</p>
+        </article>
+        <article class="p-4 rounded-lg bg-white/60 dark:bg-white/5 border border-white/10">
+          <h4 class="font-bold">Playground</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Experiment live with components and small demos.</p>
+        </article>
+        <article class="p-4 rounded-lg bg-white/60 dark:bg-white/5 border border-white/10">
+          <h4 class="font-bold">Guides</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Practical tutorials focused on delightful developer experiences.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="community" class="relative z-10 w-full max-w-4xl px-6 py-16">
+      <h3 class="text-2xl font-bold mb-4">Community</h3>
+      <p class="text-slate-600 dark:text-slate-300 mb-6">Join the crew — ask questions, share projects, and collab on ideas.</p>
+      <div class="flex gap-4">
+        <a href="#" class="px-4 py-2 rounded-md bg-primary text-white">Join Discord</a>
+        <a href="#" class="px-4 py-2 rounded-md border border-white/10 bg-white/5">Follow on Twitter</a>
+      </div>
+    </section>
+
+    <section id="about" class="relative z-10 w-full max-w-4xl px-6 py-16">
+      <h3 class="text-2xl font-bold mb-4">About</h3>
+      <p class="text-slate-600 dark:text-slate-300">Vibecoding started as a small experiment — a place where technical skill meets expressive design. We're building practical tools so you can produce meaningful code with personality.</p>
+    </section>
+
+    <footer class="relative z-10 w-full max-w-4xl px-6 py-8 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center justify-between">
+        <p>&copy; <!-- year injected by JS --> <span id="year">2026</span> Vibecoding</p>
+        <p>Made with ❤️ for devs</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>
